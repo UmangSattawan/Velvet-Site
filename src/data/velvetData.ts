@@ -49,17 +49,14 @@ export const VELVET_LINKS = {
 } as const;
 
 export const VELVET_CREATOR = {
+  username: 'UmangSattawan',
   name: 'Umang',
   handle: '@UmangSattawan',
   location: 'Rajasthan, India',
   role: 'Independent Android & UI/UX Creator',
   bio: 'Student & UI/UX enthusiast building aesthetic Android apps. No fake hype — just pure ideas and clean design.',
   profileUrl: 'https://github.com/UmangSattawan',
-  avatar: wsrvProxy(
-    'https://avatars.githubusercontent.com/u/279457129?v=4&s=460',
-    460,
-    92
-  ),
+  avatar: 'https://github.com/UmangSattawan.png?size=460',
   avatarFallback: 'https://avatars.githubusercontent.com/u/279457129?v=4&s=460',
 } as const;
 

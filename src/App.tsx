@@ -9,6 +9,7 @@ import {DownloadSection} from './components/DownloadSection';
 import {Footer} from './components/Footer';
 import {ScreenLightbox} from './components/ScreenLightbox';
 import type {VelvetScreen} from './data/velvetData';
+import {useGitHubProfile} from './hooks/useGitHubProfile';
 
 export default function App() {
   const [activeScreenId, setActiveScreenId] =
@@ -16,6 +17,7 @@ export default function App() {
   const [lightboxScreenId, setLightboxScreenId] = useState<
     VelvetScreen['id'] | null
   >(null);
+  const creatorProfile = useGitHubProfile();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -34,9 +36,9 @@ export default function App() {
           />
           <CapabilitiesBento />
           <ArchitectureSection />
-          <DownloadSection />
+          <DownloadSection creator={creatorProfile} />
         </main>
-        <Footer />
+        <Footer creator={creatorProfile} />
         <ScreenLightbox
           screenId={lightboxScreenId}
           onClose={() => setLightboxScreenId(null)}

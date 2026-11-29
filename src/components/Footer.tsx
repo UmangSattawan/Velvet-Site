@@ -1,7 +1,12 @@
-import {VELVET_ASSETS, VELVET_CREATOR, VELVET_LINKS} from '../data/velvetData';
+import {VELVET_ASSETS, VELVET_LINKS} from '../data/velvetData';
+import type {GitHubCreatorProfile} from '../hooks/useGitHubProfile';
 import {ResilientImage} from './ResilientImage';
 
-export function Footer() {
+interface FooterProps {
+  creator: GitHubCreatorProfile;
+}
+
+export function Footer({creator}: FooterProps) {
   return (
     <footer className="border-t border-white/[0.07] py-12">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -49,20 +54,20 @@ export function Footer() {
             Telegram
           </a>
           <a
-            href={VELVET_CREATOR.profileUrl}
+            href={creator.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-[#d4d4df] hover:text-white transition-colors"
           >
             <span className="w-6 h-6 rounded-full overflow-hidden border border-white/15 shrink-0 block">
               <ResilientImage
-                src={VELVET_CREATOR.avatar}
-                fallbackSrc={VELVET_CREATOR.avatarFallback}
-                alt={`${VELVET_CREATOR.name} GitHub avatar`}
+                src={creator.avatar}
+                fallbackSrc={creator.avatarFallback}
+                alt={`${creator.name} GitHub avatar`}
                 className="w-full h-full object-cover"
               />
             </span>
-            <span>{VELVET_CREATOR.handle}</span>
+            <span>{creator.handle}</span>
           </a>
         </div>
       </div>

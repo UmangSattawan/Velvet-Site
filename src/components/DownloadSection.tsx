@@ -9,10 +9,10 @@ import {
 } from 'lucide-react';
 import {
   VELVET_ASSETS,
-  VELVET_CREATOR,
   VELVET_LINKS,
   VELVET_RELEASE,
 } from '../data/velvetData';
+import type {GitHubCreatorProfile} from '../hooks/useGitHubProfile';
 import {ResilientImage} from './ResilientImage';
 
 const INSTALL_STEPS = [
@@ -36,7 +36,11 @@ const INSTALL_STEPS = [
   },
 ];
 
-export function DownloadSection() {
+interface DownloadSectionProps {
+  creator: GitHubCreatorProfile;
+}
+
+export function DownloadSection({creator}: DownloadSectionProps) {
   const [guideOpen, setGuideOpen] = useState(false);
 
   return (
@@ -207,7 +211,7 @@ export function DownloadSection() {
           </div>
         </motion.div>
 
-        {/* Creator Attribution Card with High-Quality GitHub Profile Photo */}
+        {/* Creator Attribution Card with Auto-Synced Live GitHub Profile Photo */}
         <motion.div
           initial={{opacity: 0, y: 18}}
           whileInView={{opacity: 1, y: 0}}
@@ -217,15 +221,15 @@ export function DownloadSection() {
         >
           <div className="flex items-center gap-4 sm:gap-5">
             <a
-              href={VELVET_CREATOR.profileUrl}
+              href={creator.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden border border-white/15 shrink-0 block ring-2 ring-white/[0.05] hover:ring-[#d9ae73]/50 transition-all"
             >
               <ResilientImage
-                src={VELVET_CREATOR.avatar}
-                fallbackSrc={VELVET_CREATOR.avatarFallback}
-                alt={`${VELVET_CREATOR.name} (${VELVET_CREATOR.handle}) GitHub profile photo`}
+                src={creator.avatar}
+                fallbackSrc={creator.avatarFallback}
+                alt={`${creator.name} (${creator.handle}) GitHub profile photo`}
                 className="w-full h-full object-cover"
               />
             </a>
@@ -233,26 +237,26 @@ export function DownloadSection() {
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-white">
-                  {VELVET_CREATOR.name}
+                  {creator.name}
                 </h3>
                 <span className="font-mono text-[13px] text-[#d9ae73]">
-                  {VELVET_CREATOR.handle}
+                  {creator.handle}
                 </span>
                 <span aria-hidden="true" className="text-white/20">
                   ·
                 </span>
                 <span className="text-[13px] text-[#8d8d9a]">
-                  {VELVET_CREATOR.location}
+                  {creator.location}
                 </span>
               </div>
               <p className="mt-1.5 text-[14px] leading-[1.55] text-[#a7a7b4] max-w-[58ch]">
-                {VELVET_CREATOR.bio}
+                {creator.bio}
               </p>
             </div>
           </div>
 
           <a
-            href={VELVET_CREATOR.profileUrl}
+            href={creator.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/12 bg-white/[0.04] hover:bg-white hover:text-[#050507] text-[13px] font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 self-start sm:self-center"

@@ -161,7 +161,7 @@ This project is configured as a pure, lightweight static Vite build (`.nvmrc` pi
   <tr>
     <td align="center" width="120">
       <a href="https://github.com/UmangSattawan">
-        <img src="https://wsrv.nl/?url=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F279457129%3Fv%3D4%26s%3D460&w=240&h=240&fit=cover&mask=circle&output=webp&q=92" width="92" height="92" alt="Umang (@UmangSattawan)" />
+        <img src="https://github.com/UmangSattawan.png?size=240" width="92" height="92" alt="Umang (@UmangSattawan)" style="border-radius: 50%;" />
       </a>
     </td>
     <td>
