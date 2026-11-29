@@ -16,9 +16,18 @@
 <br />
 
 <p>
-  <a href="https://github.com/UmangSattawan/Velvet-app/releases/latest">
-    <img src="https://img.shields.io/badge/Download_Velvet_APK-Latest_v1.0.2-FFFFFF?style=for-the-badge&logo=android&logoColor=050507&labelColor=050507" alt="Download Latest Velvet APK" />
+  <a href="https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk">
+    <img src="https://img.shields.io/badge/Download_APK-Latest_v1.0.2-FFFFFF?style=for-the-badge&logo=android&logoColor=050507&labelColor=050507" alt="Download Latest Velvet v1.0.2 APK" />
   </a>
+  <a href="https://pixeldrain.dev/api/file/6JnpNSYo?download">
+    <img src="https://img.shields.io/badge/Download_APK-v1.0.1-D9AE73?style=for-the-badge&logo=android&logoColor=050507&labelColor=050507" alt="Download Velvet v1.0.1 APK" />
+  </a>
+  <a href="https://pixeldrain.dev/api/file/AMYAHyyk?download">
+    <img src="https://img.shields.io/badge/Download_APK-v1.0.0-14141A?style=for-the-badge&logo=android&logoColor=FFFFFF&labelColor=050507" alt="Download Velvet v1.0.0 APK" />
+  </a>
+</p>
+
+<p>
   <a href="https://github.com/UmangSattawan/Velvet-App">
     <img src="https://img.shields.io/badge/Velvet_Android_App-Source_Code-14141A?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=050507" alt="Velvet Android App Repository" />
   </a>
@@ -37,6 +46,7 @@
 </p>
 
 <p>
+  <a href="#direct-apk-downloads">Direct APK Downloads</a> &nbsp;·&nbsp;
   <a href="#free-open-source-template">Free Template</a> &nbsp;·&nbsp;
   <a href="#featured-app-screens">Screenshots</a> &nbsp;·&nbsp;
   <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
@@ -46,6 +56,18 @@
 </p>
 
 </div>
+
+---
+
+## Direct APK Downloads
+
+Choose any Velvet build below for instant direct APK download:
+
+| Version | Status | Mirror | Direct Download Link |
+| :--- | :--- | :--- | :--- |
+| **v1.0.2** | **Latest Stable (Recommended)** | GitHub Release | [**Download Velvet_v1.0.2.apk**](https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk) |
+| **v1.0.1** | Previous Release | Pixeldrain Direct | [**Download Velvet v1.0.1 APK**](https://pixeldrain.dev/api/file/6JnpNSYo?download) |
+| **v1.0.0** | Initial Release | Pixeldrain Direct | [**Download Velvet v1.0.0 APK**](https://pixeldrain.dev/api/file/AMYAHyyk?download) |
 
 ---
 

@@ -40,13 +40,51 @@ export function wsrvProxy(rawUrl: string, width: number, quality = 82): string {
   return `https://wsrv.nl/?${params.toString()}`;
 }
 
+export interface VelvetReleaseBuild {
+  version: string;
+  label: string;
+  source: string;
+  isLatest?: boolean;
+  url: string;
+  note: string;
+}
+
 export const VELVET_LINKS = {
-  downloadLatest: 'https://github.com/UmangSattawan/Velvet-app/releases/latest',
+  downloadLatest:
+    'https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk',
+  downloadV101: 'https://pixeldrain.dev/api/file/6JnpNSYo?download',
+  downloadV100: 'https://pixeldrain.dev/api/file/AMYAHyyk?download',
+  releasesPage: 'https://github.com/UmangSattawan/Velvet-app/releases/latest',
   githubRepo: 'https://github.com/UmangSattawan/Velvet-App',
   githubProfile: 'https://github.com/UmangSattawan',
   telegram: 'https://t.me/+HaMHRr8n1844NmY1',
   backdropLib: 'https://github.com/Kyant0/AndroidLiquidGlass',
 } as const;
+
+export const VELVET_RELEASES: VelvetReleaseBuild[] = [
+  {
+    version: 'v1.0.2',
+    label: 'Velvet_v1.0.2.apk',
+    source: 'GitHub Direct APK',
+    isLatest: true,
+    url: 'https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk',
+    note: 'Latest stable build · Full codebase audit, UI fixes & smoother playback',
+  },
+  {
+    version: 'v1.0.1',
+    label: 'Velvet_v1.0.1.apk',
+    source: 'Pixeldrain Direct',
+    url: 'https://pixeldrain.dev/api/file/6JnpNSYo?download',
+    note: 'Previous release · Liquid Glass refinements & library sync updates',
+  },
+  {
+    version: 'v1.0.0',
+    label: 'Velvet_v1.0.0.apk',
+    source: 'Pixeldrain Direct',
+    url: 'https://pixeldrain.dev/api/file/AMYAHyyk?download',
+    note: 'Initial public release · Media3 core & monochrome Compose design',
+  },
+];
 
 export const VELVET_CREATOR = {
   username: 'UmangSattawan',
@@ -68,7 +106,7 @@ export const VELVET_ASSETS = {
 
 export const VELVET_RELEASE = {
   version: 'v1.0.2',
-  apkName: 'Velvet.1.0.2.apk',
+  apkName: 'Velvet_v1.0.2.apk',
   sizeLabel: '21.3 MB',
   minAndroid: 'Android 8.0+ (API 26)',
   license: 'GPL-3.0 Open Source',

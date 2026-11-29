@@ -11,6 +11,7 @@ import {
   VELVET_ASSETS,
   VELVET_LINKS,
   VELVET_RELEASE,
+  VELVET_RELEASES,
 } from '../data/velvetData';
 import type {GitHubCreatorProfile} from '../hooks/useGitHubProfile';
 import {ResilientImage} from './ResilientImage';
@@ -18,9 +19,9 @@ import {ResilientImage} from './ResilientImage';
 const INSTALL_STEPS = [
   {
     step: '01',
-    title: 'Download the latest APK',
+    title: 'Choose & download your APK version',
     detail:
-      'Tap Download Velvet APK below to grab the newest signed release directly from GitHub Releases.',
+      'Tap v1.0.2 (Latest) or pick v1.0.1 / v1.0.0 below to download the signed APK directly.',
   },
   {
     step: '02',
@@ -62,8 +63,8 @@ export function DownloadSection({creator}: DownloadSectionProps) {
             className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full bg-[#d9ae73]/14 blur-[110px]"
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: App Icon + Headline + Primary Download CTA */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left: App Icon + Headline + Separate Version Downloads */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-4 mb-7">
                 <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[20px] overflow-hidden border border-white/15 shadow-[0_20px_40px_-14px_rgba(0,0,0,0.9)] shrink-0">
@@ -99,11 +100,11 @@ export function DownloadSection({creator}: DownloadSectionProps) {
               </h2>
 
               <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#aeaeba] max-w-[52ch]">
-                Always points to the latest GitHub release so you get the newest
-                playback stability fixes and Liquid Glass refinements the moment
-                they ship.
+                Grab the latest v1.0.2 build directly, or download an earlier
+                version (v1.0.1 / v1.0.0) from the direct mirrors below.
               </p>
 
+              {/* Primary CTA Row */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href={VELVET_LINKS.downloadLatest}
@@ -112,7 +113,7 @@ export function DownloadSection({creator}: DownloadSectionProps) {
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white text-[#050507] text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 hover:bg-[#efeff2] active:scale-[0.98] transition-all duration-150 shadow-[0_14px_38px_-10px_rgba(255,255,255,0.32)]"
                 >
                   <Download className="w-4 h-4" strokeWidth={2.2} />
-                  <span>Download Velvet APK</span>
+                  <span>Download Latest v1.0.2 APK</span>
                 </a>
 
                 <a
@@ -134,6 +135,61 @@ export function DownloadSection({creator}: DownloadSectionProps) {
                   <span>GitHub</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
+              </div>
+
+              {/* Separate Direct Version Download List (v1.0.2, v1.0.1, v1.0.0) */}
+              <div className="mt-8 pt-7 border-t border-white/[0.08]">
+                <p className="text-[12px] font-mono text-[#9b9ba8] mb-3.5">
+                  All Direct APK Builds
+                </p>
+                <div className="space-y-2.5">
+                  {VELVET_RELEASES.map((build) => (
+                    <a
+                      key={build.version}
+                      href={build.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl px-4 py-3.5 border transition-all duration-150 ${
+                        build.isLatest
+                          ? 'border-[#d9ae73]/40 bg-[#d9ae73]/[0.06] hover:bg-[#d9ae73]/[0.11]'
+                          : 'border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/15'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                          <span className="font-mono tabular-nums text-[14px] font-semibold text-white">
+                            {build.version}
+                          </span>
+                          {build.isLatest && (
+                            <span className="text-[12px] font-medium text-[#d9ae73]">
+                              · Latest Recommended
+                            </span>
+                          )}
+                          <span aria-hidden="true" className="text-white/20">
+                            ·
+                          </span>
+                          <span className="text-[12px] text-[#8f8f9c]">
+                            {build.source}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[13px] text-[#a5a5b2] truncate">
+                          {build.note}
+                        </p>
+                      </div>
+
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap shrink-0 self-start sm:self-center transition-colors ${
+                          build.isLatest
+                            ? 'bg-white text-[#050507] group-hover:bg-[#efeff2]'
+                            : 'border border-white/15 bg-white/[0.04] text-white group-hover:bg-white group-hover:text-[#050507]'
+                        }`}
+                      >
+                        <Download className="w-3.5 h-3.5" strokeWidth={2.2} />
+                        <span>Download {build.version}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
