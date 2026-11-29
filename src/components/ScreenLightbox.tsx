@@ -89,8 +89,14 @@ export function ScreenLightbox({
               <X className="w-5 h-5" />
             </button>
 
-            {/* Full-Resolution Phone Preview */}
-            <div className="md:col-span-6 flex items-center justify-center gap-3">
+            {/* Full-Resolution Phone Preview (Portrait or Landscape) */}
+            <div
+              className={`${
+                activeScreen.orientation === 'landscape'
+                  ? 'md:col-span-7'
+                  : 'md:col-span-6'
+              } flex items-center justify-center gap-3`}
+            >
               <button
                 type="button"
                 onClick={goPrev}
@@ -106,15 +112,29 @@ export function ScreenLightbox({
                 animate={{opacity: 1, scale: 1}}
                 exit={{opacity: 0, scale: 0.96}}
                 transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
-                className="w-[240px] sm:w-[290px] max-h-[78vh] aspect-[9/19.5] rounded-[36px] p-2 device-frame"
+                className={
+                  activeScreen.orientation === 'landscape'
+                    ? 'w-full max-w-[540px] aspect-[19.5/9] rounded-[28px] sm:rounded-[34px] p-2 device-frame'
+                    : 'w-[240px] sm:w-[290px] max-h-[78vh] aspect-[9/19.5] rounded-[36px] p-2 device-frame'
+                }
               >
-                <div className="w-full h-full rounded-[28px] overflow-hidden bg-[#050507]">
+                <div
+                  className={`w-full h-full overflow-hidden bg-[#050507] ${
+                    activeScreen.orientation === 'landscape'
+                      ? 'rounded-[22px] sm:rounded-[26px]'
+                      : 'rounded-[28px]'
+                  }`}
+                >
                   <ResilientImage
                     src={activeScreen.imageFull}
                     fallbackSrc={activeScreen.fallbackUrl}
                     alt={`Velvet ${activeScreen.label} full resolution screenshot`}
                     fetchPriority="high"
-                    className="w-full h-full object-cover object-top"
+                    className={`w-full h-full object-cover ${
+                      activeScreen.orientation === 'landscape'
+                        ? 'object-center'
+                        : 'object-top'
+                    }`}
                   />
                 </div>
               </motion.div>
@@ -130,9 +150,15 @@ export function ScreenLightbox({
             </div>
 
             {/* Screen Details */}
-            <div className="md:col-span-6 text-left">
+            <div
+              className={`${
+                activeScreen.orientation === 'landscape'
+                  ? 'md:col-span-5'
+                  : 'md:col-span-6'
+              } text-left`}
+            >
               <p className="text-[12px] font-mono tabular-nums text-[#d9ae73]">
-                {activeScreen.index} / 04 · {activeScreen.label}
+                {activeScreen.index} / 05 · {activeScreen.label}
               </p>
               <h3
                 className="mt-2 text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-white leading-tight"

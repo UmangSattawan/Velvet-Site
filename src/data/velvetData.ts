@@ -1,5 +1,5 @@
 export interface VelvetScreen {
-  id: 'now-playing' | 'home' | 'library' | 'settings';
+  id: 'now-playing' | 'home' | 'library' | 'settings' | 'study-mode';
   index: string;
   label: string;
   title: string;
@@ -10,6 +10,7 @@ export interface VelvetScreen {
   imageFull: string;
   fallbackUrl: string;
   glowColor: string;
+  orientation?: 'portrait' | 'landscape';
 }
 
 export interface ArchitectureModule {
@@ -20,14 +21,16 @@ export interface ArchitectureModule {
 }
 
 const RAW_GITHUB = {
-  logo: 'https://raw.githubusercontent.com/UmangSattawan/Velvet-App/main/app/src/main/res/drawable/ic_velvet_logo.png',
+  logo: 'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/app/src/main/res/drawable/ic_velvet_logo.png',
   nowPlaying:
-    'https://raw.githubusercontent.com/UmangSattawan/Velvet-App/main/screenshots/now_playing.jpg',
-  home: 'https://raw.githubusercontent.com/UmangSattawan/Velvet-App/main/screenshots/home.jpg',
+    'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/screenshots/now_playing.jpg',
+  home: 'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/screenshots/home.jpg',
   library:
-    'https://raw.githubusercontent.com/UmangSattawan/Velvet-App/main/screenshots/library.jpg',
+    'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/screenshots/library.jpg',
   settings:
-    'https://raw.githubusercontent.com/UmangSattawan/Velvet-App/main/screenshots/settings.jpg',
+    'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/screenshots/settings.jpg',
+  studyMode:
+    'https://raw.githubusercontent.com/UmangSattawan/Velvet/main/screenshots/study_mode.jpg',
 } as const;
 
 export function wsrvProxy(rawUrl: string, width: number, quality = 82): string {
@@ -52,10 +55,10 @@ export interface VelvetReleaseBuild {
 export const VELVET_LINKS = {
   downloadLatest:
     'https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk',
-  downloadV101: 'https://pixeldrain.dev/api/file/6JnpNSYo?download',
-  downloadV100: 'https://pixeldrain.dev/api/file/AMYAHyyk?download',
-  releasesPage: 'https://github.com/UmangSattawan/Velvet-app/releases/latest',
-  githubRepo: 'https://github.com/UmangSattawan/Velvet-App',
+  downloadV101: 'https://files.catbox.moe/1l3huy.apk',
+  downloadV100: 'https://files.catbox.moe/lhyfnq.apk',
+  releasesPage: 'https://github.com/UmangSattawan/Velvet/releases/latest',
+  githubRepo: 'https://github.com/UmangSattawan/Velvet',
   githubProfile: 'https://github.com/UmangSattawan',
   telegram: 'https://t.me/+HaMHRr8n1844NmY1',
   backdropLib: 'https://github.com/Kyant0/AndroidLiquidGlass',
@@ -68,20 +71,20 @@ export const VELVET_RELEASES: VelvetReleaseBuild[] = [
     source: 'GitHub Direct APK',
     isLatest: true,
     url: 'https://github.com/UmangSattawan/Velvet/releases/download/v1.0.2/Velvet_v1.0.2.apk',
-    note: 'Latest stable build · Full codebase audit, UI fixes & smoother playback',
+    note: 'Latest stable build · Full-Screen Landscape Study Mode, UI fixes & smoother playback',
   },
   {
     version: 'v1.0.1',
     label: 'Velvet_v1.0.1.apk',
-    source: 'Pixeldrain Direct',
-    url: 'https://pixeldrain.dev/api/file/6JnpNSYo?download',
+    source: 'Catbox Direct APK',
+    url: 'https://files.catbox.moe/1l3huy.apk',
     note: 'Previous release · Liquid Glass refinements & library sync updates',
   },
   {
     version: 'v1.0.0',
     label: 'Velvet_v1.0.0.apk',
-    source: 'Pixeldrain Direct',
-    url: 'https://pixeldrain.dev/api/file/AMYAHyyk?download',
+    source: 'Catbox Direct APK',
+    url: 'https://files.catbox.moe/lhyfnq.apk',
     note: 'Initial public release · Media3 core & monochrome Compose design',
   },
 ];
@@ -111,8 +114,8 @@ export const VELVET_RELEASE = {
   minAndroid: 'Android 8.0+ (API 26)',
   license: 'GPL-3.0 Open Source',
   highlights: [
+    'Full-Screen Landscape Study Mode with live clock, ambient poster & synced lyrics.',
     'Full codebase stability audit resolving core playback and UI edge cases.',
-    'Refined refractive Liquid Glass chrome with zero-frame-drop scrolling.',
     'Improved Media3 queue persistence and background lock-screen handoff.',
   ],
 } as const;
@@ -135,6 +138,7 @@ export const VELVET_SCREENS: VelvetScreen[] = [
     imageFull: wsrvProxy(RAW_GITHUB.nowPlaying, 1080, 86),
     fallbackUrl: '/src/assets/velvet/now_playing.jpg',
     glowColor: 'rgba(217, 174, 115, 0.28)',
+    orientation: 'portrait',
   },
   {
     id: 'home',
@@ -153,6 +157,7 @@ export const VELVET_SCREENS: VelvetScreen[] = [
     imageFull: wsrvProxy(RAW_GITHUB.home, 1080, 86),
     fallbackUrl: '/src/assets/velvet/home.jpg',
     glowColor: 'rgba(186, 152, 102, 0.24)',
+    orientation: 'portrait',
   },
   {
     id: 'library',
@@ -171,6 +176,7 @@ export const VELVET_SCREENS: VelvetScreen[] = [
     imageFull: wsrvProxy(RAW_GITHUB.library, 1080, 86),
     fallbackUrl: '/src/assets/velvet/library.jpg',
     glowColor: 'rgba(164, 174, 198, 0.2)',
+    orientation: 'portrait',
   },
   {
     id: 'settings',
@@ -189,6 +195,26 @@ export const VELVET_SCREENS: VelvetScreen[] = [
     imageFull: wsrvProxy(RAW_GITHUB.settings, 1080, 86),
     fallbackUrl: '/src/assets/velvet/settings.jpg',
     glowColor: 'rgba(212, 168, 106, 0.22)',
+    orientation: 'portrait',
+  },
+  {
+    id: 'study-mode',
+    index: '05',
+    label: 'Study Mode',
+    title: 'Full-Screen Landscape Study Companion',
+    subtitle: 'Live clock, glowing album poster & transport deck',
+    description:
+      'Rotate your phone into a dedicated desk and late-night study companion. Features a bold live digital clock and date, crimson-warm ambient artwork glow, auto-hiding Liquid Glass transport controls, and optional synced lyrics.',
+    highlights: [
+      'Dedicated full-screen landscape desk clock & date',
+      'Ambient crimson artwork wash with rounded album poster',
+      'Auto-hiding transport pill deck & one-tap lyrics toggle',
+    ],
+    image: wsrvProxy(RAW_GITHUB.studyMode, 1100, 85),
+    imageFull: wsrvProxy(RAW_GITHUB.studyMode, 1440, 88),
+    fallbackUrl: '/src/assets/velvet/study_mode.jpg',
+    glowColor: 'rgba(220, 48, 48, 0.28)',
+    orientation: 'landscape',
   },
 ];
 

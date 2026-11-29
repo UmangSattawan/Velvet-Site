@@ -193,16 +193,21 @@ export function HeroSection({
             </motion.dl>
           </div>
 
-          {/* Right Column: Interactive 3D Liquid Glass Phone Stage */}
+          {/* Right Column: Interactive 3D Liquid Glass Phone Stage (Portrait & Landscape Morph) */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-center">
             <motion.div
               style={{y: deviceParallaxY, perspective: 1200}}
               onMouseMove={handleStageMove}
               onMouseLeave={handleStageLeave}
-              className="relative w-full max-w-[330px] sm:max-w-[356px] flex flex-col items-center"
+              className={`relative w-full flex flex-col items-center transition-all duration-300 ${
+                activeScreen.orientation === 'landscape'
+                  ? 'max-w-[560px]'
+                  : 'max-w-[330px] sm:max-w-[356px]'
+              }`}
             >
               {/* 3D Tilting Anodized Phone Frame */}
               <motion.div
+                layout
                 style={{
                   rotateX,
                   rotateY,
@@ -210,21 +215,50 @@ export function HeroSection({
                 }}
                 initial={{opacity: 0, y: 28, scale: 0.96}}
                 animate={{opacity: 1, y: 0, scale: 1}}
-                transition={{duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1]}}
-                className="relative w-full aspect-[9/19.5] rounded-[46px] p-[11px] device-frame group"
+                transition={{
+                  duration: 0.55,
+                  ease: [0.16, 1, 0.3, 1],
+                  layout: {type: 'spring', stiffness: 260, damping: 28},
+                }}
+                className={`relative w-full device-frame group ${
+                  activeScreen.orientation === 'landscape'
+                    ? 'aspect-[19.5/9] rounded-[36px] sm:rounded-[42px] p-[9px] sm:p-[11px] my-10 sm:my-14'
+                    : 'aspect-[9/19.5] rounded-[46px] p-[11px]'
+                }`}
               >
                 {/* Side Hardware Buttons */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-[3px] top-[24%] w-[3px] h-14 rounded-r-full bg-white/15"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-[3px] top-[36%] w-[3px] h-9 rounded-r-full bg-white/12"
-                />
+                {activeScreen.orientation === 'landscape' ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-[3px] left-[24%] h-[3px] w-14 rounded-t-full bg-white/15"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-[3px] left-[38%] h-[3px] w-9 rounded-t-full bg-white/12"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -right-[3px] top-[24%] w-[3px] h-14 rounded-r-full bg-white/15"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -right-[3px] top-[36%] w-[3px] h-9 rounded-r-full bg-white/12"
+                    />
+                  </>
+                )}
 
                 {/* Screen Viewport */}
-                <div className="relative w-full h-full rounded-[36px] overflow-hidden bg-[#050507] ring-1 ring-white/10">
+                <div
+                  className={`relative w-full h-full overflow-hidden bg-[#050507] ring-1 ring-white/10 ${
+                    activeScreen.orientation === 'landscape'
+                      ? 'rounded-[28px] sm:rounded-[32px]'
+                      : 'rounded-[36px]'
+                  }`}
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeScreen.id}
@@ -239,7 +273,11 @@ export function HeroSection({
                         fallbackSrc={activeScreen.fallbackUrl}
                         alt={`Velvet ${activeScreen.label} screen`}
                         fetchPriority="high"
-                        className="w-full h-full object-cover object-top select-none"
+                        className={`w-full h-full object-cover select-none ${
+                          activeScreen.orientation === 'landscape'
+                            ? 'object-center'
+                            : 'object-top'
+                        }`}
                       />
                     </motion.div>
                   </AnimatePresence>
